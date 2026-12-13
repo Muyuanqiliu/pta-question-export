@@ -5,7 +5,7 @@
 纯读取页面 DOM，**不点击、不提交、不修改任何答题状态**，不含自动答题功能，不向任何服务器发送数据。
 
 - 脚本文件：`pta-question-export.user.js`
-- 当前版本：2.5.1
+- 当前版本：2.5.2
 - 适用站点：`https://pintia.cn/*`、`https://www.pintia.cn/*`
 - 许可协议：MIT
 
