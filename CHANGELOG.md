@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2.5.2
+
+- 头部增加 `@tag` 标签（题目导出、PTA、Markdown、学习、题库管理），便于在脚本市场被检索；重新上传代码后站点会自动同步标签。
+
 ## 2.5.1
 
 - 新增脚本头部元信息：`@downloadURL` / `@updateURL` 指向本仓库 raw 地址，已安装用户可自动检查更新；`@supportURL` 指向 Issues；`@license MIT`。
