@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2.5.1
+
+- 新增脚本头部元信息：`@downloadURL` / `@updateURL` 指向本仓库 raw 地址，已安装用户可自动检查更新；`@supportURL` 指向 Issues；`@license MIT`。
+
 ## 2.5.0
 
 - 修复：样例框的行号、工具栏混进导出内容（表现为 `输入样例` 里多出 `1`、`2`、`9` 这类数字）。根因是样例框实际是 CodeMirror 编辑器，`innerText` 会把 `.cm-gutter` 的行号和 `[ in ]`、`复制内容` 等按钮一起带出来。

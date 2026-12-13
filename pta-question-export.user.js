@@ -1,13 +1,17 @@
 // ==UserScript==
 // @name         PTA 题库导出（多题 / 判断题增强版）
 // @namespace    dsh.pta.export
-// @version      2.5.0
+// @version      2.5.1
 // @description  提取 PTA 考试/作业页面上的全部题目（单选题、判断题、程序填空题、编程题），只保留题干与选项，导出 Markdown 或复制到剪贴板。纯读取 DOM，不点击、不提交任何答案。
 // @author       dsh
+// @license      MIT
 // @match        https://pintia.cn/*
 // @match        https://www.pintia.cn/*
 // @grant        GM_setClipboard
 // @run-at       document-idle
+// @downloadURL  https://raw.githubusercontent.com/Muyuanqiliu/pta-question-export/main/pta-question-export.user.js
+// @updateURL    https://raw.githubusercontent.com/Muyuanqiliu/pta-question-export/main/pta-question-export.user.js
+// @supportURL   https://github.com/Muyuanqiliu/pta-question-export/issues
 // ==/UserScript==
 
 /*
