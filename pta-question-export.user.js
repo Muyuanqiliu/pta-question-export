@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         PTA 题库导出（多题 / 判断题增强版）
 // @namespace    dsh.pta.export
-// @version      2.5.2
+// @version      2.5.3
 // @description  提取 PTA 考试/作业页面上的全部题目（单选题、判断题、程序填空题、编程题），只保留题干与选项，导出 Markdown 或复制到剪贴板。纯读取 DOM，不点击、不提交任何答案。
 // @author       dsh
 // @license      MIT
@@ -638,6 +638,9 @@
             L.push('');
             L.push('--- 边界 innerText 前 900 字 ---');
             L.push((card.innerText || '').slice(0, 900));
+            L.push('');
+            L.push('--- 第一题 outerHTML 前 1200 字（发给作者定位结构用）---');
+            L.push(String(card.outerHTML || '').slice(0, 1200));
         } else if (stmtRoot) {
             var p2 = collectOptions(stmtRoot);
             var g2 = extractStem(stmtRoot, p2.rows);
@@ -646,6 +649,9 @@
             L.push('');
             L.push('--- 题目区域 innerText 前 900 字 ---');
             L.push((stmtRoot.innerText || '').slice(0, 900));
+            L.push('');
+            L.push('--- 题目区域 outerHTML 前 1200 字（发给作者定位结构用）---');
+            L.push(String(stmtRoot.outerHTML || '').slice(0, 1200));
         }
         return L.join('\n');
     }
