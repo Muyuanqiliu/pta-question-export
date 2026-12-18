@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         PTA 题库导出（多题 / 判断题增强版）
 // @namespace    dsh.pta.export
-// @version      2.5.3
+// @version      2.5.4
 // @description  提取 PTA 考试/作业页面上的全部题目（单选题、判断题、程序填空题、编程题），只保留题干与选项，导出 Markdown 或复制到剪贴板。纯读取 DOM，不点击、不提交任何答案。
 // @author       dsh
 // @license      MIT
@@ -277,6 +277,23 @@
             if (/^[TF]$/.test(t)) judges.push({ el: el });
         }
 
+        // 取行内文字，但跳过"标签元素"本身——不能用正则删所有"字母."，
+        // 那会把选项正文里的 "A.B"、"A.A" 也误删（2-6 就是这种情况）
+        function textExcept(el, skip) {
+            var out = '';
+            for (var i = 0; i < el.childNodes.length; i++) {
+                var n = el.childNodes[i];
+                if (n === skip) continue;
+                if (n.nodeType === 3) { out += n.textContent; continue; }
+                if (n.nodeType !== 1) continue;
+                var tag = n.tagName.toLowerCase();
+                if (tag === 'script' || tag === 'style') continue;
+                if (tag === 'br') { out += ' '; continue; }
+                out += textExcept(n, skip);
+            }
+            return out;
+        }
+
         var rows = [];
         var byLetter = {};
 
@@ -284,9 +301,7 @@
             var row = rowOfLabel(item.el, card);
             rows.push(row);
             if (byLetter[item.letter]) return;
-            var content = plain(row);
-            content = content.replace(/(^|\s)[A-H]\s*[.、．]/g, ' ');
-            content = content.replace(/^\s*[A-H]\s*[.、．]\s*/, '');
+            var content = textExcept(row, item.el);
             content = content.replace(/\s+/g, ' ').trim();
             if (content) byLetter[item.letter] = content;
         });
